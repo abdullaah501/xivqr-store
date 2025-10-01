@@ -26,6 +26,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased font-beatrice relative`}
       >
+        <Navbar />
         <div className="absolute inset-0 bg-[url('/bg.jpg')] bg-cover bg-center opacity-25 -z-10" />
         <Toaster />
 

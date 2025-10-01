@@ -15,23 +15,29 @@ import { useRouter } from "next/navigation";
 import { useCartStore } from "../store/productStore";
 import { useSession } from "next-auth/react";
 import SignOutBtn from "./ui/SignoutBtn";
+import { CiHeart } from "react-icons/ci";
+import { LuShoppingBag } from "react-icons/lu";
+import { LuUserRound } from "react-icons/lu";
+import { TbMenuDeep } from "react-icons/tb";
 
 export default function Navbar() {
-  const cartCounter = useCartStore((state) => state.cartCounter);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // const cartCounter = useCartStore((state) => state.cartCounter);
 
-  const { data: session } = useSession();
+  // const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const { data, isLoading } = useQuery({
-    queryKey: ["fullCategories"],
-    queryFn: async () => {
-      const response = await api.get("/categories?dataType=full");
-      return response.data.data;
-    },
-    refetchOnWindowFocus: false,
-    onError: (err) => console.error("Query error:", err),
-  });
+  // const { data: session } = useSession();
+
+  // const { data, isLoading } = useQuery({
+  //   queryKey: ["fullCategories"],
+  //   queryFn: async () => {
+  //     const response = await api.get("/categories?dataType=full");
+  //     return response.data.data;
+  //   },
+  //   refetchOnWindowFocus: false,
+  //   onError: (err) => console.error("Query error:", err),
+  // });
 
   return (
     // <div className="bg-primary-blue w-full relative z-50">
@@ -110,8 +116,122 @@ export default function Navbar() {
     //   />
     // </div>
 
-    <div>
-      
-    </div>
+    <>
+      {/* Navbar */}
+      <div className="text-black flex justify-between items-center max-w-[1500px] mx-auto py-3 px-4 sm:px-6 lg:px-8">
+        {/* Left section */}
+        <div className="flex-1 flex items-center gap-5">
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="sm:hidden"
+          >
+            <TbMenuDeep className="rotate-y-180" size={28} />
+          </button>
+
+          {/* Desktop Links */}
+          <div className="hidden sm:flex items-center gap-5">
+            <Link href="/">Home</Link>
+            <Link href="/collections">Collections</Link>
+            <Link href="/new">New</Link>
+          </div>
+        </div>
+
+        {/* Center Logo */}
+        <div className="flex-1">
+          <Image
+            src="/logo.svg"
+            className="mx-auto"
+            alt="Logo"
+            width={40}
+            height={40}
+          />
+        </div>
+
+        {/* Right Section (Desktop only) */}
+        <div className="flex items-center justify-end flex-1 gap-6 sm:gap-10">
+          <button
+            className="hidden sm:block bg-[#282828] text-white p-2 rounded-full"
+            type="button"
+          >
+            <CiHeart size={25} className="rotate-[-30deg]" />
+          </button>
+          <Link href="/cart" className="hidden sm:flex items-center">
+            <div className="bg-[#282828] text-white rounded-xl text-sm py-2.5 px-3">
+              Cart
+            </div>
+            <div className="bg-[#282828] text-white p-1 rounded-full -ml-1">
+              <div className="bg-white rounded-full p-1">
+                <LuShoppingBag className="text-black" size={25} />
+              </div>
+            </div>
+          </Link>
+          <button
+            className="bg-[#282828] text-white p-2 rounded-full"
+            type="button"
+          >
+            <LuUserRound size={25} />
+          </button>
+        </div>
+      </div>
+
+      {/* Sidebar (Mobile Only) */}
+      <div
+        className={`fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
+          isOpen ? "opacity-100 visible" : "opacity-0 invisible"
+        }`}
+        onClick={() => setIsOpen(false)}
+      >
+        <div
+          className={`absolute top-0 left-0 h-full w-72 bg-white shadow-lg p-6 transition-all duration-300 ${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Close Button */}
+          <button
+            className="mb-6 text-gray-600 hover:text-black"
+            onClick={() => setIsOpen(false)}
+          >
+            ✕
+          </button>
+
+          {/* Navigation Links */}
+          <nav className="flex flex-col gap-6 text-lg mb-10">
+            <Link href="/" onClick={() => setIsOpen(false)}>
+              Home
+            </Link>
+            <Link href="/collections" onClick={() => setIsOpen(false)}>
+              Collections
+            </Link>
+            <Link href="/new" onClick={() => setIsOpen(false)}>
+              New
+            </Link>
+          </nav>
+
+          {/* Icons (Mobile only) */}
+          <div className="flex flex-col gap-4">
+            <Link
+              href="/wishlist"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-3 bg-[#282828] text-white p-3 rounded-lg"
+            >
+              <CiHeart size={22} className="rotate-[-30deg]" />
+              Wishlist
+            </Link>
+
+            <Link
+              href="/cart"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-3 bg-[#282828] text-white p-3 rounded-lg"
+            >
+              <LuShoppingBag size={22} />
+              Cart
+            </Link>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

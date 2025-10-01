@@ -5,6 +5,7 @@ import ProductsSections from "../components/ProductsSections";
 import ThreeColsBanner from "../components/ThreeColsBanner";
 import GridBanner from "../components/GridBanner";
 import BrandsSection from "../components/BrandsSection";
+import NewCollectionSection from "../components/categories/NewCollectionSection"
 import { getAllUi } from "../actions/productsActions";
 
 export const metadata = {
@@ -48,38 +49,38 @@ export default async function Home() {
   const { data: allUi = {} } = await getAllUi();
 
   return (
-    <div className="px-2">
+    <div className="px-2 pb-10">
       <Carousel pics={allUi?.carouselSection} />
-      <CategoriesSlider />
-      {allUi?.bannersSection?.full && (
+      <NewCollectionSection />
+      <NewCollectionSection />
+      <NewCollectionSection />
+      <NewCollectionSection />
+      <NewCollectionSection />
+      <NewCollectionSection />
+      {/* <CategoriesSlider /> */}
+      {/* {allUi?.bannersSection?.full && (
         <Banner banner={allUi?.bannersSection?.full} />
-      )}
-      {allUi?.categoriesSection?.cat1 && (
+      )} */}
+      {/* {allUi?.categoriesSection?.cat1 && (
         <ProductsSections categories={allUi?.categoriesSection?.cat1} />
       )}
       <ThreeColsBanner pics={allUi?.bannersSection?.block} />
       {allUi?.categoriesSection?.cat2 && (
         <ProductsSections categories={allUi?.categoriesSection?.cat2} />
-      )}
-      <p className="font-beatrice text-2xl">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem
-        expedita veritatis quia voluptates nulla rerum ipsa, similique odit
-        facilis repudiandae delectus unde, labore quidem, dolores ad distinctio
-        quaerat fugit dignissimos!
-      </p>
+      )} */}
       {/* <ThreeColsBanner /> */}
-      {allUi?.bannersSection?.grid && (
+      {/* {allUi?.bannersSection?.grid && (
         <GridBanner pics={allUi?.bannersSection?.grid} />
       )}
       {allUi?.categoriesSection?.cat3 && (
         <ProductsSections categories={allUi?.categoriesSection?.cat3} />
-      )}
+      )} */}
       {/* <GridBanner /> */}
       {/* <ThreeColsBanner /> */}
-      {allUi?.categoriesSection?.cat4 && (
+      {/* {allUi?.categoriesSection?.cat4 && (
         <ProductsSections categories={allUi?.categoriesSection?.cat4} />
       )}
-      <BrandsSection />
+      <BrandsSection /> */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
